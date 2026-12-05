@@ -1,3 +1,9 @@
+2.99.1
+-------
++ Restore public `entities1` property to avoid PHP 8.2 dynamic property deprecation
+  (consumers call `unset($jevix->entities1['&'])`)
++ Fix implicitly nullable `restoreState(?int $index = null)` parameter (PHP 8.4)
+
 2.99.0
 -------
 + Require PHP 8.2+ (was `>=7.4.0`)

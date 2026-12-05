@@ -12,7 +12,7 @@
  * @author     https://github.com/altocms/Jevix
  * @author     Agel_Nash <agel-nash@mail.ru>
  * @author     Visman <mio.visman@yandex.ru>
- * @version    2.99.0
+ * @version    2.99.1
  * @link       https://github.com/MioVisman/Jevix
  * @license    https://opensource.org/licenses/MIT The MIT License (MIT)
  */
@@ -90,7 +90,14 @@ class Jevix implements JevixInterface
     public const STATE_INSIDE_CALLBACK_TAG     = 6;
 
     public $tagsRules  = [];
-//   protected $entities1  = ['"' => '&quot;', "'" => '&#39;', '&' => '&amp;', '<' => '&lt;', '>' => '&gt;'];
+
+    /**
+     * @deprecated Не используется с 2.x (экранирование перенесено в makeTag()).
+     *             Оставлено для обратной совместимости: потребители делают unset($jevix->entities1['&']).
+     * @var array<string,string>
+     */
+    public $entities1  = [];
+
     public $entities2  = ['<' => '&lt;', '>' => '&gt;', '"' => '&quot;'];
     public $textQuotes = [['«', '»'], ['„', '“']];
 
@@ -855,7 +862,7 @@ class Jevix implements JevixInterface
      * Восстановить
      * @param int|null $index
      */
-    protected function restoreState(int $index = null): void
+    protected function restoreState(?int $index = null): void
     {
         if (empty($this->states)) {
             throw new RuntimeException('End of stack');
