@@ -1,26 +1,18 @@
-2.99.3
+3.0.0
 -------
-+ Add PHPUnit test suite (`tests/JevixTest.php`, 42 tests) with `phpunit.xml.dist`
-+ Add GitHub Actions CI matrix for PHP 8.2, 8.3 and 8.4
-
-2.99.2
--------
++ Require PHP 8.2+ (was `>=7.4.0`); no breaking public API changes, major bump
+  is due to the raised PHP requirement
++ Restore public `entities1` property to avoid PHP 8.2 dynamic property deprecation
+  (consumers call `unset($jevix->entities1['&'])`)
++ Fix implicitly nullable `restoreState(?int $index = null)` parameter (PHP 8.4)
 + Cast protocols and params to string in `cfgSetAllowedProtocols()` (fixes
   "array offset on value of type int" warning for non-string input)
 + Use explicit strict string comparisons (`=== ''`, `matchCh()`, `matchStr()`, `htmlEntity()`)
 + Use strict `in_array()` with string normalization for allowed attribute values
 + Guard against `preg_replace_callback()` returning `null`
 + Declare `skipUntilCh()` return type as `string|false`
-
-2.99.1
--------
-+ Restore public `entities1` property to avoid PHP 8.2 dynamic property deprecation
-  (consumers call `unset($jevix->entities1['&'])`)
-+ Fix implicitly nullable `restoreState(?int $index = null)` parameter (PHP 8.4)
-
-2.99.0
--------
-+ Require PHP 8.2+ (was `>=7.4.0`)
++ Add PHPUnit test suite (`tests/JevixTest.php`, 42 tests) with `phpunit.xml.dist`
++ Add GitHub Actions CI matrix for PHP 8.2, 8.3 and 8.4
 + Add PHPUnit as a dev dependency, `autoload-dev` for tests and `composer test` script
 + Update README usage example and system requirements
 + Add `composer.lock`, `.phpunit.cache` and `.idea` to `.gitignore`
