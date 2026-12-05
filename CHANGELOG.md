@@ -1,3 +1,8 @@
+2.99.3
+-------
++ Add PHPUnit test suite (`tests/JevixTest.php`, 42 tests) with `phpunit.xml.dist`
++ Add GitHub Actions CI matrix for PHP 8.2, 8.3 and 8.4
+
 2.99.2
 -------
 + Cast protocols and params to string in `cfgSetAllowedProtocols()` (fixes
