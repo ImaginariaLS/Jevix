@@ -1,3 +1,10 @@
+2.99.0
+-------
++ Require PHP 8.2+ (was `>=7.4.0`)
++ Add PHPUnit as a dev dependency, `autoload-dev` for tests and `composer test` script
++ Update README usage example and system requirements
++ Add `composer.lock`, `.phpunit.cache` and `.idea` to `.gitignore`
+
 2.2.2
 -------
 + Make `tagsRules` public (required for imaginaria)

@@ -37,9 +37,9 @@ Jevix — средство для фильтрации HTML
 ----
 ```php
 <?php 
-require('jevix.class.php');
+require __DIR__ . '/vendor/autoload.php';
 
-$jevix = new AJUR\Jevix\Jevix();     //Конфигурация
+$jevix = new Imaginaria\Jevix\Jevix();     //Конфигурация
 // Устанавливаем разрешённые теги. (Все не разрешенные теги считаются запрещенными.)
 $jevix->cfgAllowTags(array('a', 'img', 'strong', 'ul', 'li', 'h1', 'h2'));     // Устанавливаем разрешённые параметры тегов.
 $jevix->cfgAllowTagParams('a', array('title', 'href'));     // Устанавливаем параметры тегов являющиеся обязяательными. Без них вырезает тег оставляя содержимое.
@@ -51,5 +51,12 @@ $res = $jevix->parse('...тут...мог...бы...быть...ваш...текст
 
 Системные требования
 -----
-* PHP 7.3.0+
+* PHP 8.2+
 * Модуль mbstring
+
+Тестирование
+-----
+```bash
+composer install
+composer test
+```
