@@ -1,3 +1,12 @@
+2.99.2
+-------
++ Cast protocols and params to string in `cfgSetAllowedProtocols()` (fixes
+  "array offset on value of type int" warning for non-string input)
++ Use explicit strict string comparisons (`=== ''`, `matchCh()`, `matchStr()`, `htmlEntity()`)
++ Use strict `in_array()` with string normalization for allowed attribute values
++ Guard against `preg_replace_callback()` returning `null`
++ Declare `skipUntilCh()` return type as `string|false`
+
 2.99.1
 -------
 + Restore public `entities1` property to avoid PHP 8.2 dynamic property deprecation

@@ -12,7 +12,7 @@
  * @author     https://github.com/altocms/Jevix
  * @author     Agel_Nash <agel-nash@mail.ru>
  * @author     Visman <mio.visman@yandex.ru>
- * @version    2.99.1
+ * @version    2.99.2
  * @link       https://github.com/MioVisman/Jevix
  * @license    https://opensource.org/licenses/MIT The MIT License (MIT)
  */
@@ -637,6 +637,8 @@ class Jevix implements JevixInterface
         $bSkipProtocol = false;
 
         foreach ($aProtocols as $nKey => $sProtocol) {
+            $sProtocol = (string) $sProtocol;
+
             if (! $sProtocol) {
                 // "Пустой" протокол - разрешено пропускать протокол для параметра
                 $bSkipProtocol = true;
@@ -649,6 +651,8 @@ class Jevix implements JevixInterface
         }
 
         foreach ($aParams as $sParam) {
+            $sParam = (string) $sParam;
+
             if ($aProtocols) {
                 if (
                     $bClearDefault
@@ -896,7 +900,7 @@ class Jevix implements JevixInterface
      */
     protected function matchCh(string $ch, bool $skipSpaces = false): bool
     {
-        if ($this->curCh == $ch) {
+        if ($this->curCh === $ch) {
             $this->getCh();
 
             if ($skipSpaces) {
@@ -955,7 +959,7 @@ class Jevix implements JevixInterface
             $this->getCh();
         }
 
-        if ($test == $str) {
+        if ($test === $str) {
             if ($skipSpaces) {
                 $this->skipSpaces();
             }
@@ -974,7 +978,7 @@ class Jevix implements JevixInterface
      * @param string $ch сиимвол
      * @return string найденый символ или false
      */
-    protected function skipUntilCh(string $ch)
+    protected function skipUntilCh(string $ch): string|false
     {
         $chPos = mb_strpos($this->text, $ch, $this->curPos, 'UTF-8');
 
@@ -1578,7 +1582,7 @@ class Jevix implements JevixInterface
             $value             = trim($this->eDecode($value));
             $oldParams[$param] = $value;
 
-            if ($value == '') {
+            if ($value === '') {
                 continue;
             }
 
@@ -1601,6 +1605,13 @@ class Jevix implements JevixInterface
                 },
                 html_entity_decode($value, $this->eFlags, 'UTF-8')
             );
+
+            if (null === $valueDecode) {
+                // Ошибка регулярного выражения: не рискуем пропускать значение дальше
+                $this->errors[] = ['%2$s attribute is not allowed in %1$s tag', $tag, $param];
+
+                continue;
+            }
 
             if (preg_match('%javascript:%i', $valueDecode)) {
                 $this->errors[] = ['Attempting to insert JavaScript into %2$s attribute of %1$s tag', $tag, $param];
@@ -1635,7 +1646,7 @@ class Jevix implements JevixInterface
                         }
                     }
 
-                } elseif (! in_array($value, $paramAllowedValues)) {
+                } elseif (! in_array($value, array_map('strval', $paramAllowedValues), true)) {
                     $bOK = false;
                 }
 
@@ -1805,7 +1816,7 @@ class Jevix implements JevixInterface
         if (
             empty($tagRules[self::TR_TAG_IS_EMPTY])
             && ! $short
-            && $content == ''
+            && $content === ''
         ) {
             return '';
         }
@@ -1847,7 +1858,7 @@ class Jevix implements JevixInterface
                                         }
                                     }
 
-                                } elseif (in_array($sValueParam, $mValue)) {
+                                } elseif (in_array($sValueParam, array_map('strval', $mValue), true)) {
                                     $bOK = true;
                                 }
 
@@ -1884,7 +1895,7 @@ class Jevix implements JevixInterface
 
             // Параметры
             foreach ($resParams as $param => $value) {
-                if ($value != '') {
+                if ($value !== '') {
                     $text .= " {$param}=\"{$value}\"";
                 }
             }
@@ -1960,7 +1971,7 @@ class Jevix implements JevixInterface
                     $count = 0;
                     $this->skipNL($count, 2);
 
-                } elseif ($tagText == '') {
+                } elseif ($tagText === '') {
                     $this->skipSpaces();
                 }
 
@@ -2182,7 +2193,7 @@ class Jevix implements JevixInterface
      */
     protected function htmlEntity(&$entityCh): bool
     {
-        if ($this->curCh <> '&') {
+        if ($this->curCh !== '&') {
             return false;
         }
 
@@ -2434,7 +2445,7 @@ class Jevix implements JevixInterface
         // Пробелы
         $this->skipSpaces();
 
-        return $text != '';
+        return $text !== '';
     }
 
     /**
